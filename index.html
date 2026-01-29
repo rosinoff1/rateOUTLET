@@ -1,1 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RateOUTLET - Lowest Interest Rates in the Industry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57c5b6;
+            --accent-color: #159895;
+            --dark-color: #002b5b;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--dark-color);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content h1 span {
+            color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(87, 197, 182, 0.4);
+        }
+
+        /* Rates Section */
+        .rates-section {
+            padding: 5rem 5%;
+            background: var(--light-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .rates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rate-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rate-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .rate-card.featured {
+            border: 3px solid var(--secondary-color);
+        }
+
+        .rate-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 2.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .rate-type {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .rate-percentage {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .rate-percentage span {
+            font-size: 1.5rem;
+        }
+
+        .rate-apr {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .rate-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .rate-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .rate-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .apply-btn:hover {
+            background: var(--dark-color);
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            color: white;
+        }
+
+        .comparison-section .section-title {
+            color: white;
+        }
+
+        .comparison-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .comparison-table {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background: var(--dark-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            color: var(--text-color);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table .our-rate {
+            background: rgba(87, 197, 182, 0.1);
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 5rem 5%;
+            background: var(--light-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info span {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .calculator-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light-color);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .calculate-btn:hover {
+            background: var(--dark-color);
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .monthly-payment {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .result-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .cta-button {
+            background: white;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .rate-percentage {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Rate<span>OUTLET</span></div>
+        <ul class="nav-links">
+            <li><a href="#rates">Rates</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The <span>Lowest Interest Rates</span><br>in the Industry</h1>
+            <p>Save thousands on your loans with rates that beat the competition. <br>Your financial success starts here.</p>
+            <a href="#rates" class="cta-button">View Our Rates</a>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">2.99%</div>
+                    <div class="stat-label">Starting APR</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$50M+</div>
+                    <div class="stat-label">Loans Funded</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">15K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rates Section -->
+    <section class="rates-section" id="rates">
+        <h2 class="section-title">Our Unbeatable Rates</h2>
+        <p class="section-subtitle">Choose the loan that fits your needs. All rates are significantly below industry average.</p>
+        <div class="rates-grid">
+            <div class="rate-card">
+                <div class="rate-type">Personal Loan</div>
+                <div class="rate-percentage">4.99<span>%</span></div>
+                <div class="rate-apr">APR as low as</div>
+                <ul class="rate-features">
+                    <li>Borrow $1,000 - $50,000</li>
+                    <li>Terms from 12-60 months</li>
+                    <li>No prepayment penalties</li>
+                    <li>Fixed monthly payments</li>
+                    <li>Fast approval process</li>
+                </ul>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="rate-card featured">
+                <div class="rate-type">Home Loan</div>
+                <div class="rate-percentage">2.99<span>%</span></div>
+                <div class="rate-apr">APR as low as</div>
+                <ul class="rate-features">
+                    <li>Purchase or refinance</li>
+                    <li>15, 20, or 30-year terms</li>
+                    <li>Low closing costs</li>
+                    <li>Rate lock guarantee</li>
+                    <li>Expert guidance included</li>
+                </ul>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="rate-card">
+                <div class="rate-type">Auto Loan</div>
+                <div class="rate-percentage">3.49<span>%</span></div>
+                <div class="rate-apr">APR as low as</div>
+                <ul class="rate-features">
+                    <li>New or used vehicles</li>
+                    <li>Terms up to 84 months</li>
+                    <li>No application fees</li>
+                    <li>Same-day decisions</li>
+                    <li>Flexible payment options</li>
+                </ul>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section" id="why-us">
+        <h2 class="section-title">Why Choose RateOUTLET?</h2>
+        <p class="section-subtitle">We're committed to providing the best rates and customer experience</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Lowest Rates Guaranteed</h3>
+                <p>We continuously monitor the market to ensure our rates remain the lowest available. If you find a lower rate, we'll match it.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Approval</h3>
+                <p>Get approved in minutes, not days. Our streamlined process means you can access funds when you need them most.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>No Hidden Fees</h3>
+                <p>What you see is what you get. We believe in complete transparency with no surprise charges or hidden costs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Award-Winning Service</h3>
+                <p>Our customer service team has won multiple industry awards for excellence. We're here to help 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section" id="compare">
+        <h2 class="section-title">See How We Compare</h2>
+        <p class="section-subtitle">Our rates vs. the industry average</p>
+        <div class="comparison-table">
+            <table>
+                <tr>
+                    <th>Loan Type</th>
+                    <th>Industry Average</th>
+                    <th>RateOUTLET</th>
+                    <th>Your Savings</th>
+                </tr>
+                <tr>
+                    <td>Home Loan (30-yr)</td>
+                    <td>6.50% APR</td>
+                    <td class="our-rate">2.99% APR</td>
+                    <td>$125,000+</td>
+                </tr>
+                <tr>
+                    <td>Auto Loan</td>
+                    <td>7.25% APR</td>
+                    <td class="our-rate">3.49% APR</td>
+                    <td>$3,500+</td>
+                </tr>
+                <tr>
+                    <td>Personal Loan</td>
+                    <td>11.50% APR</td>
+                    <td class="our-rate">4.99% APR</td>
+                    <td>$2,800+</td>
+                </tr>
+                <tr>
+                    <td>Student Loan Refi</td>
+                    <td>8.00% APR</td>
+                    <td class="our-rate">3.99% APR</td>
+                    <td>$8,000+</td>
+                </tr>
+                <tr>
+                    <td>Business Loan</td>
+                    <td>12.00% APR</td>
+                    <td class="our-rate">5.49% APR</td>
+                    <td>$15,000+</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Real reviews from real people who saved with RateOUTLET</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I couldn't believe the rate I got for my home refinance. I'm saving over $400 a month compared to my previous lender. RateOUTLET truly delivers on their promise!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JM</div>
+                    <div class="author-info">
+                        <h4>Jennifer Martinez</h4>
+                        <span>Home Loan Customer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The application process was incredibly smooth. I was approved for an auto loan in under 10 minutes with a rate that was 3% lower than my bank offered. Highly recommend!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DW</div>
+                    <div class="author-info">
+                        <h4>David Williams</h4>
+                        <span>Auto Loan Customer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"As a small business owner, finding affordable financing was crucial. RateOUTLET gave me a rate that let me expand my business without breaking the bank. Game changer!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SP</div>
+                    <div class="author-info">
+                        <h4>Sarah Patel</h4>
+                        <span>Business Loan Customer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <h2 class="section-title">Calculate Your Savings</h2>
+        <p class="section-subtitle">See how much you could save with our low rates</p>
+        <div class="calculator-container">
+            <div class="form-group">
+                <label for="loanAmount">Loan Amount ($)</label>
+                <input type="number" id="loanAmount" placeholder="Enter loan amount" value="100000">
+            </div>
+            <div class="form-group">
+                <label for="loanTerm">Loan Term (Years)</label>
+                <select id="loanTerm">
+                    <option value="5">5 Years</option>
+                    <option value="10">10 Years</option>
+                    <option value="15">15 Years</option>
+                    <option value="20">20 Years</option>
+                    <option value="30" selected>30 Years</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="interestRate">Interest Rate (%)</label>
+                <input type="number" id="interestRate" step="0.01" value="2.99" placeholder="Enter interest rate">
+            </div>
+            <button class="calculate-btn" onclick="calculatePayment()">Calculate Monthly Payment</button>
+            <div class="result-box" id="resultBox">
+                <div class="monthly-payment" id="monthlyPayment">$0</div>
+                <div class="result-label">Estimated Monthly Payment</div>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    Total Interest: <strong id="totalInterest">$0</strong><br>
+                    Total Payment: <strong id="totalPayment">$0</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Ready to Save Thousands?</h2>
+        <p>Join over 15,000 satisfied customers who chose the smartest rates in the industry.</p>
+        <a href="#rates" class="cta-button">Get Started Today</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>RateOUTLET</h3>
+                <p>Providing the lowest interest rates in the industry since 2015. Your trusted partner for all your lending needs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">Home Loans</a></li>
+                    <li><a href="#">Auto Loans</a></li>
+                    <li><a href="#">Personal Loans</a></li>
+                    <li><a href="#">Business Loans</a></li>
+                    <li><a href="#">Student Loan Refinancing</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Rate Calculator</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Loan Guides</a></li>
+                    <li><a href="#">Credit Tips</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">1-800-RATE-OUT</a></li>
+                    <li><a href="#">support@rateoutlet.com</a></li>
+                    <li><a href="#">Find a Branch</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RateOUTLET. All rights reserved. | NMLS #123456 | Equal Housing Lender</p>
+        </div>
+    </footer>
+
+    <script>
+        function calculatePayment() {
+            const principal = parseFloat(document.getElementById('loanAmount').value);
+            const years = parseInt(document.getElementById('loanTerm').value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+
+            const monthlyRate = annualRate / 100 / 12;
+            const numPayments = years * 12;
+
+            let monthlyPayment;
+            if (monthlyRate === 0) {
+                monthlyPayment = principal / numPayments;
+            } else {
+                monthlyPayment = principal * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+            }
+
+            const totalPayment = monthlyPayment * numPayments;
+            const totalInterest = totalPayment - principal;
+
+            document.getElementById('monthlyPayment').textContent = '$' + monthlyPayment.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('totalInterest').textContent = '$' + totalInterest.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('totalPayment').textContent = '$' + totalPayment.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('resultBox').classList.add('show');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
